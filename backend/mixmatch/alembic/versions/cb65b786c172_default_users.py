@@ -21,13 +21,16 @@ depends_on: Union[str, Sequence[str], None] = None
 
 
 def upgrade() -> None:
-    op.bulk_insert(User.__table__, [
-        {
-            'username': 'mixmatch',
-            'password': PasswordHasher().hash(environ.get('INITIAL_PASSWORD_ADMIN', 'mixmatch')),
-            'is_admin': 1
-        }
-    ])
+    if environ.get('MIXMATCH_INITIAL_PASSWORD'):
+        op.bulk_insert(User.__table__, [
+            {
+                'username': environ.get('MIXMATCH_INITIAL_USERNAME', 'mixmatch'),
+                'password': PasswordHasher().hash(environ['MIXMATCH_INITIAL_PASSWORD']),
+                'is_admin': 1
+            }
+        ])
+    else:
+        raise RuntimeError('MIXMATCH_INITIAL_PASSWORD environment variable not set')
 
 
 def downgrade() -> None:

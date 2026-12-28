@@ -36,6 +36,12 @@ Download the following file and place it in the mixmatch folder:
 mv docker-compose.yml /opt/mixmatch/
 ```
 
+Create a `.env` file and configure (at least) the `MIXMATCH_INITIAL_PASSWORD` setting:
+
+```shell
+echo "MIXMATCH_INITIAL_PASSWORD=my-secure-password" > /opt/mixmatch/.env
+```
+
 ### Start MixMatch
 Use [docker-compose](https://docs.docker.com/compose/) to launch the application:
 
@@ -45,21 +51,23 @@ docker compose up
 ```
 
 By default, the webinterface is available on https://localhost:4433. Login with username: `mixmatch`
-password: `mixmatch`.
+and the password configured with `MIXMATCH_INITIAL_PASSWORD`.
 
 ### Configure MixMatch
 Configuration settings can be set by creating a `.env` file in the application directory (`/opt/mixmatch`).
 
-| Setting                | Default Value | Description                                                                                                             |
-|------------------------|---------------|-------------------------------------------------------------------------------------------------------------------------|
-| MIXMATCH_PROXYPROTOCOL | `false`       | [PROXY protocol] enables NGINX to receive client connection information passed through proxy servers and load balancers |
-| MIXMATCH_PUID          | `1000`        | The UserID, refer to `Storage Settings` for more details                                                                |
-| MIXMATCH_PGID          | `1000`        | The GroupID, refer to `Storage Settings` for more details                                                               |
-| POSTGRES_DB            | `mixmatch`    | The name of the postgresql database                                                                                     |
-| POSTGRES_USER          | `mixmatch`    | The username for connecting to the postgresql database server                                                           |
-| POSTGRES_PASSWORD      | `mixmatch`    | The password for connecting to the postgresql database server                                                           |
-| RABBITMQ_DEFAULT_USER  | `mixmatch`    | The username for connecting to the rabbitmq broker                                                                      |
-| RABBITMQ_DEFAULT_PASS  | `mixmatch`    | The password for connecting to the rabbitmq broker                                                                      |
+| Setting                   | Default Value | Description                                                                                                             |
+|---------------------------|---------------|-------------------------------------------------------------------------------------------------------------------------|
+| MIXMATCH_INITIAL_USERNAME | `mixmatch`    | The initial username to assign to the default user                                                                      |
+| MIXMATCH_INITIAL_PASSWORD | `n/a`         | The initial password to assign to the default user                                                                      |
+| MIXMATCH_PROXYPROTOCOL    | `false`       | [PROXY protocol] enables NGINX to receive client connection information passed through proxy servers and load balancers |
+| MIXMATCH_PUID             | `1000`        | The UserID, refer to `Storage Settings` for more details                                                                |
+| MIXMATCH_PGID             | `1000`        | The GroupID, refer to `Storage Settings` for more details                                                               |
+| POSTGRES_DB               | `mixmatch`    | The name of the postgresql database                                                                                     |
+| POSTGRES_USER             | `mixmatch`    | The username for connecting to the postgresql database server                                                           |
+| POSTGRES_PASSWORD         | `mixmatch`    | The password for connecting to the postgresql database server                                                           |
+| RABBITMQ_DEFAULT_USER     | `mixmatch`    | The username for connecting to the rabbitmq broker                                                                      |
+| RABBITMQ_DEFAULT_PASS     | `mixmatch`    | The password for connecting to the rabbitmq broker                                                                      |
 
 #### Storage Settings
 The path on the local filesystem where music is read from, and images and database files are stored, can be adjusted.
