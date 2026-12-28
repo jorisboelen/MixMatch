@@ -9,12 +9,15 @@ from mixmatch.db.models import Genre, GenreCreate, Playlist, PlaylistCreate, Pla
 from mixmatch.db.models import User, UserCreate
 from mixmatch.file import mixmatch_file
 from mixmatch.tasks.utils import save_cover
+from os import environ
 from os.path import dirname, join
 from pathlib import Path
 from random import choice
 from shutil import copy
 from uuid import uuid4
 from .utils import fake, generate_user_token, get_or_create_user
+
+environ['MIXMATCH_INITIAL_PASSWORD'] = fake.password(16)
 
 RESOURCES_PATH = join(dirname(__file__), "resources")
 RESOURCES_COVER = [p for p in Path(join(RESOURCES_PATH, 'cover')).rglob('*.jpg') if p.is_file()]
