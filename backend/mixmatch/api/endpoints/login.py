@@ -27,7 +27,8 @@ def login(user: UserLogin, response: Response, db: Session = Depends(get_db)):
             token = UserSession(token=token_hex(), username=user.username,
                                 expires=datetime.now() + timedelta(seconds=settings.SESSION_EXPIRE_SECONDS))
             crud.create_user_session(db=db, user_session=token)
-            response.set_cookie(key="session_token", value=token.token, expires=settings.SESSION_EXPIRE_SECONDS)
+            response.set_cookie(key="session_token", value=token.token, expires=settings.SESSION_EXPIRE_SECONDS,
+                                httponly=True, secure=settings.REQUIRE_HTTPS, samesite="strict")
             return token
     except VerifyMismatchError:
         raise HTTPException(status_code=401, detail="Invalid username and/or password")
