@@ -5,6 +5,7 @@ services:
         image: ${MIXMATCH_WEB_IMAGE:-jboelen/mixmatch-web:latest}
         environment:
             - MIXMATCH_HOSTNAME=${MIXMATCH_HOSTNAME:-localhost}
+            - MIXMATCH_INITIAL_PASSWORD=${MIXMATCH_INITIAL_PASSWORD:?error}
             - MIXMATCH_PROXYPROTOCOL=${MIXMATCH_PROXYPROTOCOL:-false}
             - MIXMATCH_SSL_SELFSIGNED=${MIXMATCH_SSL_SELFSIGNED:-true}
             - MIXMATCH_PUID=${MIXMATCH_PUID:-1000}
@@ -26,9 +27,9 @@ services:
             - MIXMATCH_PGID=${MIXMATCH_PGID:-1000}
             - POSTGRES_DB=${POSTGRES_DB:-mixmatch}
             - POSTGRES_USER=${POSTGRES_USER:-mixmatch}
-            - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-mixmatch}
+            - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:?error}
             - RABBITMQ_DEFAULT_USER=${RABBITMQ_DEFAULT_USER:-mixmatch}
-            - RABBITMQ_DEFAULT_PASS=${RABBITMQ_DEFAULT_PASS:-mixmatch}
+            - RABBITMQ_DEFAULT_PASS=${RABBITMQ_DEFAULT_PASS:?error}
         volumes:
             - ${MIXMATCH_VOLUME_MUSIC:-./music}:/data/music
             - ${MIXMATCH_VOLUME_IMAGE:-./image}:/data/image
@@ -44,7 +45,7 @@ services:
         environment:
             - POSTGRES_DB=${POSTGRES_DB:-mixmatch}
             - POSTGRES_USER=${POSTGRES_USER:-mixmatch}
-            - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-mixmatch}
+            - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:?error}
         volumes:
             - ${POSTGRES_VOLUME:-./postgresql}:/var/lib/postgresql/data/
         restart: unless-stopped
@@ -54,5 +55,5 @@ services:
         image: ${RABBITMQ_IMAGE:-rabbitmq:3}
         environment:
             - RABBITMQ_DEFAULT_USER=${RABBITMQ_DEFAULT_USER:-mixmatch}
-            - RABBITMQ_DEFAULT_PASS=${RABBITMQ_DEFAULT_PASS:-mixmatch}
+            - RABBITMQ_DEFAULT_PASS=${RABBITMQ_DEFAULT_PASS:?error}
         restart: unless-stopped

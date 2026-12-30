@@ -23,7 +23,7 @@ class Settings(BaseSettings):
     POSTGRES_PORT: int = 5432
     POSTGRES_DB: str = 'mixmatch'
     POSTGRES_USER: str = 'mixmatch'
-    POSTGRES_PASSWORD: str = 'mixmatch'
+    POSTGRES_PASSWORD: str
 
     @computed_field
     @property

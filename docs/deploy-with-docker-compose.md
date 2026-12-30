@@ -36,10 +36,12 @@ Download the following file and place it in the mixmatch folder:
 mv docker-compose.yml /opt/mixmatch/
 ```
 
-Create a `.env` file and configure (at least) the `MIXMATCH_INITIAL_PASSWORD` setting:
+Create a `.env` in the mixmatch folder and configure (at least) the following settings:
 
-```shell
-echo "MIXMATCH_INITIAL_PASSWORD=my-secure-password" > /opt/mixmatch/.env
+```dotenv
+MIXMATCH_INITIAL_PASSWORD=<my_user_password>
+POSTGRES_PASSWORD=<random_password>
+RABBITMQ_DEFAULT_PASS=<random_password>
 ```
 
 ### Start MixMatch
